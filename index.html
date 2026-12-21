@@ -1568,14 +1568,14 @@ const GEAR = {
   longspring: { name: "ロングスプリング", desc: "長袖・半ズボン。腕の冷えと日焼けを防ぐ", fit: { torso: true, arms: "long", legs: "short" } },
   full32:     { name: "3/2mm フルスーツ", desc: "長袖・長ズボン。春と秋の定番", fit: { torso: true, arms: "long", legs: "long" } },
   full53:     { name: "5/3mm フルスーツ", desc: "厚手のフルスーツ。ブーツもあると安心", fit: { torso: true, arms: "long", legs: "long", boots: true } },
-  semidry:    { name: "セミドライ", desc: "冬用の保温スーツ。ブーツ・グローブ・キャップも", fit: { torso: true, arms: "long", legs: "long", boots: true, gloves: true, hood: true } },
+  semidry:    { name: "セミドライ", desc: "冬用の保温スーツ。ブーツも。寒い日はグローブ・キャップも", fit: { torso: true, arms: "long", legs: "long", boots: true, gloves: true, hood: true } },
 };
 function gearFor(t) {
-  if (t >= 25) return ["board", "tappa"];
-  if (t >= 22) return ["spring", "tappa"];
-  if (t >= 19) return ["seagull", "longspring"];
-  if (t >= 16) return ["full32"];
-  if (t >= 13) return ["full53"];
+  if (t >= 26) return ["board", "tappa"];
+  if (t >= 24) return ["spring", "tappa"];
+  if (t >= 21) return ["seagull", "longspring"];
+  if (t >= 18) return ["full32"];
+  if (t >= 16) return ["full53"];
   return ["semidry"];
 }
 const gearNames = t => gearFor(t).map(k => GEAR[k].name).join("／");
@@ -3210,7 +3210,7 @@ function renderSuit() {
     <div class="outfit">${suitSVG(k, 60, i === 0)}
       <div>${i ? '<div class="or">または</div>' : ""}<div class="nm">${GEAR[k].name}</div><div class="ds">${GEAR[k].desc}</div></div>
     </div>`).join("")}</div>
-    <p class="calc-note">目安：25℃以上 ボードショーツ・タッパー／22℃〜 スプリング／19℃〜 シーガル・ロンスプ／16℃〜 3/2mm／13℃〜 5/3mm／それ以下 セミドライ。風が強い日や朝夕は一段階あたたかめに。</p>`;
+    <p class="calc-note">目安：26℃以上 ボードショーツ・タッパー／24℃〜 スプリング・タッパー／21℃〜 シーガル・ロンスプ／18℃〜 3/2mm／16℃〜 5/3mm／それ以下 セミドライ。風が強い日や朝夕は一段階あたたかめに。</p>`;
 }
 
 // lunar-tide calendar for this month and next
